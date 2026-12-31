@@ -2,9 +2,9 @@
 
 A small, self-contained Odoo 20 addon that adds print-shop quoting, a light production workflow and a printable PDF quotation on top of Odoo Sales.
 
-[▶ Watch the 42-second captioned demo (MP4)](docs/demo.mp4)
+https://github.com/user-attachments/assets/aeda826f-4663-40f3-8a1a-c991a857238c
 
-[![Print Queue](docs/screenshots/01-print-queue.png)](docs/demo.mp4)
+42-second captioned walkthrough · [MP4 file](docs/demo.mp4) · [Issue #1](https://github.com/chenglongyan/odoo-print-shop-quote/issues/1)
 
 Built for small screen-printing, DTF and embroidery shops that need more than a generic Sales order but do not need a full ERP implementation.
 
