@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_print_queue" model="ir.ui.view">
+        <field name="name">sale.order.list.print.queue</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <list
+                string="Print Queue"
+                class="o_sale_order"
+                multi_edit="1"
+                decoration-danger="is_rush and print_stage != 'done'"
+                decoration-muted="print_stage == 'done'"
+            >
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name" string="Number" readonly="1"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="print_stage" widget="badge"
+                    decoration-info="print_stage == 'quoted'"
+                    decoration-warning="print_stage in ['confirmed', 'in_production']"
+                    decoration-success="print_stage == 'done'"/>
+                <field name="print_method"/>
+                <field name="print_colors" string="Colors"/>
+                <field name="print_locations" string="Locations"/>
+                <field name="is_rush" string="Rush"/>
+                <field name="pickup_method"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="deposit_amount" sum="Deposit"/>
+                <field name="state" widget="badge" optional="show"
+                    decoration-success="state == 'sale'"
+                    decoration-muted="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_print_queue" model="ir.actions.act_window">
+        <field name="name">Print Queue</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_order_print_queue"/>
+        <field name="search_view_id" ref="sale.sale_order_view_search_inherit_sale"/>
+        <field name="domain">[('state', '!=', 'cancel')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No print orders yet
+            </p>
+            <p>
+                Create a quotation in Sales and fill in the Print Quote tab to see it here.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_print_shop" model="ir.ui.view">
+        <field name="name">sale.order.form.print.shop</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                    name="action_mark_quoted"
+                    string="Submit Quote"
+                    type="object"
+                    class="btn-primary"
+                    invisible="print_stage != 'draft' or state == 'cancel'"
+                />
+                <button
+                    name="action_confirm_production"
+                    string="Confirm Production"
+                    type="object"
+                    class="btn-primary"
+                    invisible="print_stage != 'quoted' or state == 'cancel'"
+                />
+                <button
+                    name="action_start_production"
+                    string="Start Production"
+                    type="object"
+                    class="btn-primary"
+                    invisible="print_stage != 'confirmed' or state == 'cancel'"
+                />
+                <button
+                    name="action_finish_production"
+                    string="Finish Production"
+                    type="object"
+                    class="btn-primary"
+                    invisible="print_stage != 'in_production' or state == 'cancel'"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Print Quote" name="print_quote">
+                    <group>
+                        <group string="Print Specification">
+                            <field name="print_method"/>
+                            <field name="print_colors"/>
+                            <field name="print_locations"/>
+                            <field name="is_rush"/>
+                            <field name="pickup_method"/>
+                        </group>
+                        <group string="Workflow and Deposit">
+                            <field name="print_stage"/>
+                            <field name="deposit_rate"/>
+                            <field name="deposit_amount"/>
+                            <field name="balance_amount"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

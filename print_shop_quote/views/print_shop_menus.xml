@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_print_queue"
+        name="Print Queue"
+        parent="sale.sale_order_menu"
+        action="action_print_queue"
+        groups="sales_team.group_sale_salesman"
+        sequence="30"
+    />
+</odoo>

@@ -1,0 +1,5 @@
+customer,email,product,quantity,unit_price,print_method,print_colors,print_locations,is_rush,pickup_method,deposit_rate
+Acme Coffee Roasters,orders@acmecoffee.example,Screen Printed T-Shirt,48,18.00,screen,3,1,yes,pickup,50
+Harbor Run Club,gear@harborrun.example,Performance Hoodie,30,42.00,embroidery,4,2,no,delivery,40
+Northside Bakery,hello@northsidebakery.example,Canvas Tote Bag,100,9.50,dtf,2,2,no,pickup,50
+Summit Fitness,desk@summitfitness.example,Event Tank Top,75,16.00,screen,2,2,yes,pickup,60
